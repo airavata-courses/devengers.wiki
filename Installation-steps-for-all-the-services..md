@@ -45,14 +45,14 @@ After git pull you will find three folders with the same name as of the services
    python3 datamodelling.py run
    python3 dataanalysis.py run
 
-4) To test the services independently you may create a producer.py file with below code and run it.
+4) To test the services independently you may create a producer.py file with the below code and run it in the python virtual environment.
 
 ```
 import pika
 import json
 connection = pika.BlockingConnection(pika.ConnectionParameters('localhost'))
 channel = connection.channel()
-channel.queue_declare(queue='model-processing', durable=True)
+channel.queue_declare(queue='retrieval-processing', durable=True)
 data = {
         "userid": "abc",
         "correlationid": "11111",
@@ -66,7 +66,7 @@ data = {
     }
 message = json.dumps(data)
 channel.basic_publish(exchange='',
-                      routing_key='model-processing',
+                      routing_key='retrieval-processing',
                       body=message)
 print(" [x] Sent 'Hello World!'")
 connection.close()
