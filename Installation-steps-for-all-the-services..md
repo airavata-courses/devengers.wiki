@@ -46,7 +46,10 @@ pip install psycopg2-binary
 pip install nexradaws
 
 4) now start one service per terminal.
+
    python3 dataretrieval.py run
+
    python3 datamodelling.py run
+
    python3 dataanalysis.py run
 
