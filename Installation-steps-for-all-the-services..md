@@ -3,53 +3,71 @@ Welcome to the devengers wiki!
 
 ## Environment setup for  DataRetrieval, DataModelling and DataAnalysis service.
 
---- location ---
+# Location
 
 After git pull you will find three folders with the same name as of the services mentioned above. 
 
---- Install docker ---
-1) Mac OS - https://docs.docker.com/docker-for-mac/install/
-2) Windows - https://docs.docker.com/docker-for-windows/install/
-3) Ubuntu - https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04
+# Install docker
+1. Mac OS - https://docs.docker.com/docker-for-mac/install
+2. Windows - https://docs.docker.com/docker-for-windows/install/
+3. Ubuntu - https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04
 
-
-
----- rabbitmq setup -------
-1) pull rabbimq image:
+# rabbitmq setup 
+1. pull rabbimq image:
    docker pull rabbitmq:3-management
 
-2) run the image in a container (rabbitmq-server):
+2. run the image in a container (rabbitmq-server):
    docker run -d -p 15672:15672 -p 5672:5672 --name rabbitmq-server rabbitmq:3-management
 
----- postgres setup----
-1) docker run -d -p 5432:5432 --name postgres postgres
-2) docker exec -it postgres bash
-3) psql -U postgres
-4) CREATE DATABASE dataretrieval_db
-5) CREATE DATABASE dataresult_db
-6) CREATE DATABASE datamodelling_db
-7) exit from Postgres (\q) and then from bash (exit).
+# postgres setup
+1. docker run -d -p 5432:5432 --name postgres postgres
+2. docker exec -it postgres bash
+3. psql -U postgres
+4. CREATE DATABASE dataretrieval_db
+5. CREATE DATABASE dataresult_db
+6. CREATE DATABASE datamodelling_db
+7. exit from Postgres (\q) and then from bash (exit).
 
------- python services -------
-1) install python virtual environment in your system.
+# python services
+1. Install python virtual environment in your system.
    follow this link.
    https://raturi.in/blog/installing-python-virtual-environment-ubuntu-mac-and-windows/
 
-2) Open 3 terminals in command prompt
+2. Start the python virtual environment in one terminal and type the following commands to install dependencies.
+   * pip install pika
+   * pip install Flask 
+   * pip install psycopg2-binary
+   * pip install nexradaws
 
-3) start the python virtual environment in all three terminals.
-in any one terminal type the following commands to install dependencies.
-(Flask, nexradaws, psycopg2 , pika)
-pip install pika
-pip install Flask 
-pip install psycopg2-binary
-pip install nexradaws
-
-4) now start one service per terminal.
+3) Now start open two more terminals and start the virtual environment run services in each terminal.
 
    python3 dataretrieval.py run
-
    python3 datamodelling.py run
-
    python3 dataanalysis.py run
 
+4) To test the services independently you may create a producer.py file with below code and run it.
+
+```
+import pika
+import json
+connection = pika.BlockingConnection(pika.ConnectionParameters('localhost'))
+channel = connection.channel()
+channel.queue_declare(queue='model-processing', durable=True)
+data = {
+        "userid": "abc",
+        "correlationid": "11111",
+        "year": "2013",
+	"month": "05",
+	"day": "31",
+	"starttime":"17",
+	"startmin":"0",
+	"endtime": "18",
+	"endtime":"0"
+    }
+message = json.dumps(data)
+channel.basic_publish(exchange='',
+                      routing_key='model-processing',
+                      body=message)
+print(" [x] Sent 'Hello World!'")
+connection.close()
+```
