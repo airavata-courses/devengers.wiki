@@ -1,5 +1,46 @@
 Welcome to the devengers wiki!
 
+## Usermanagement Service and API Gateway
+### Download and Install Node 
+
+https://nodejs.org/en/
+
+check if node is installed : node -v
+
+install npm 
+
+npm install npm@latest -g
+
+npm -v 
+
+### In the project directory, run:
+
+npm install -all
+(Only once) Installing Dependencies from package.json
+
+npm run dev
+To start the node backend server
+
+Mongo DB
+TO setup connection please Update URL in .env file.
+
+## UI react 
+
+
+
+## Available Scripts
+
+In the project directory, run:
+
+### `npm install -all`
+(Only once)
+Installing Dependencies from package.json
+
+### `npm start`
+
+Runs the app in the development mode.<br />
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+
 
 ## Environment setup for  DataRetrieval, DataModelling and DataAnalysis service.
 
@@ -71,3 +112,4 @@ channel.basic_publish(exchange='',
 print(" [x] Sent 'Hello World!'")
 connection.close()
 ```
+
