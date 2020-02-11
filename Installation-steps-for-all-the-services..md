@@ -7,8 +7,6 @@ https://nodejs.org/en/
 
 check if node is installed : node -v
 
-install npm 
-
 npm install npm@latest -g
 
 npm -v 
