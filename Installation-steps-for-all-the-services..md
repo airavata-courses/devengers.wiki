@@ -103,6 +103,7 @@ TO setup connection please Update URL in .env file.
 3. spring.datasource.username= WITH YOUR OWN PASSWORD
    spring.datasource.password =WITH YOUR OWN PASSWORD
 4. Start your mysql server on machine.
+5. Create Database named as test.
 5. Run DbServiceApplication.java as a java application.
 
 ## Available Scripts
