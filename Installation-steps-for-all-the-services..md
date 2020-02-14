@@ -1,64 +1,24 @@
 Welcome to the devengers wiki!
 
-## Usermanagement Service and API Gateway
-### Download and Install Node 
-
-https://nodejs.org/en/
-
-check if node is installed : node -v
-
-npm install npm@latest -g
-
-npm -v 
-
-### In the project directory, run:
-
-npm install -all
-(Only once) Installing Dependencies from package.json
-
-npm run dev
-To start the node backend server
-
-Mongo DB
-TO setup connection please Update URL in .env file.
-
-## UI react 
-
-
-
-## Available Scripts
-
-In the project directory, run:
-
-### `npm install -all`
-(Only once)
-Installing Dependencies from package.json
-
-### `npm start`
-
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
 
 ## Environment setup for  DataRetrieval, DataModelling and DataAnalysis service.
 
 ### Location
-
-After git pull you will find three folders with the same name as of the services mentioned above. 
+After git pull from "develop_new" branch you will find three folders with the same name as of the services mentioned above. 
 
 ### Install docker
 1. Mac OS - https://docs.docker.com/docker-for-mac/install
 2. Windows - https://docs.docker.com/docker-for-windows/install/
 3. Ubuntu - https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04
 
-### rabbitmq setup 
+### RabbitMQ setup in docker.
 1. pull rabbimq image:
    docker pull rabbitmq:3-management
 
 2. run the image in a container (rabbitmq-server):
    docker run -d -p 15672:15672 -p 5672:5672 --name rabbitmq-server rabbitmq:3-management
 
-### postgres setup
+### PostgreSQL setup in docker
 1. docker run -d -p 5432:5432 --name postgres postgres
 2. docker exec -it postgres bash
 3. psql -U postgres
@@ -110,4 +70,45 @@ channel.basic_publish(exchange='',
 print(" [x] Sent 'Hello World!'")
 connection.close()
 ```
+
+
+## Usermanagement Service and API Gateway
+### Download and Install Node 
+
+https://nodejs.org/en/
+
+check if node is installed : node -v
+
+npm install npm@latest -g
+
+npm -v 
+
+### In the project directory, run:
+
+npm install -all
+(Only once) Installing Dependencies from package.json
+
+npm run dev
+To start the node backend server
+
+Mongo DB
+TO setup connection please Update URL in .env file.
+
+## UI react 
+
+
+
+## Available Scripts
+
+In the project directory, run:
+
+### `npm install -all`
+(Only once)
+Installing Dependencies from package.json
+
+### `npm start`
+
+Runs the app in the development mode.<br />
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+
 
