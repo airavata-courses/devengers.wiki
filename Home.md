@@ -6,4 +6,4 @@ The functionalities of this application are built using a Microservice architect
 
 ## Architecture
 
-![](![image](https://user-images.githubusercontent.com/16812865/74489240-b2317980-4e92-11ea-8d76-8672904f65c0.png))
+![](https://github.com/AsimAzmi/appliedmachinelearning/blob/master/Assignmen1_Architecture.png)
