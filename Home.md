@@ -5,7 +5,7 @@ The goal of this project is to develop a Weather Prediction application using Mi
 The functionalities of this application are built using a Microservice architecture. Below are the details about our current progress and overall plan.
 
 ## Current Status 
-We are still in the early phase of development. We have currently achieved communication between services as per the architectural design mentioned below (except for the session management service). The login process is done using OAuth. The user sends the data to the API gateway and that data flows via queues and reaches the Data Analysis service. The Data Analysis service performs some processing to obtain the number of files that are available for the given date and radar id. This data is currently stored in a separate database instead of a session management database and when the user asks for responses the API Gateway service directly accesses that database and returns the response. We should be up with a session management service soon. 
+We are still in the early phase of development. We have currently achieved communication between services as per the architectural design mentioned below except the updates from data retrieval service and data modeling service to session management service. The login process is done using OAuth. The user sends the data to the API gateway and that data flows via queues and reaches the Data Analysis service. The Data Analysis service performs some processing to obtain the number of files that are available for the given date and radar id and forwards this to session management service. The user will again make a request from UI to get the details of the requests. 
 
 ## Architecture
 
