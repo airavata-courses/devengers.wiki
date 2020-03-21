@@ -22,3 +22,37 @@ All the 4 instances are created using following steps:
 10. Once the Instance is created -> On the extreme right side you will see Actions tab, Under that select 
     dropdown from "Create Snapshot" -> Associate a Floating IP. Select a Floating IP that's available.
     Note the floating IP for every instance as you will need this to ssh the instance. 
+
+### Installing Ansible on Ubuntu (Local Machine)
+Citing:https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-ubuntu-18-04#step-1-%E2%80%94-installing-ansible 
+
+1. sudo apt-add-repository ppa:ansible/ansible
+2. sudo apt update
+3. sudo apt install ansible
+4. Then do, sudo vi /etc/ansible/hosts, paste the below content:
+            [servers]  
+            <master_alias> ansible_host=<master_ip>  
+            <slave1_alias> ansible_host=<slave_ip>  
+            <slave2_alias>ansible_host=<slave_ip>  
+            [servers:vars]  
+            ansible_python_interpreter=/usr/bin/python3
+
+### Creating Kubernetes Cluster Using Kubeadm on Ubuntu 18.04
+Citing: https://www.digitalocean.com/community/tutorials/how-to-create-a-kubernetes-cluster-using-kubeadm-on-ubuntu-18-04
+
+Once the ansible is installed using above step, then proceed with Kubernetes Cluster installation guidelines: 
+
+1. Clone the github -> Go to the folder :- cd kube-cluster 
+   (Citing: https://iu.instructure.com/courses/1857048/discussion_topics/9220186). 
+3. Open the file named hosts(nano hosts) and enter your Kubernetes Master and Slave IP's. 
+4. Open the initial.yml nano (initial.yml) make sure the key name is right and key has permission 400.(if 
+   not use command "chmod 400 id_rsa"). You could get the key from the repo.  
+   -> Run the command ansible-playbook -i hosts ~/kube-cluster/initial.yml
+5. Don't change anything inside kube-dependencies.yml 
+   -> Run the ansible-playbook -i hosts kube-dependencies.yml
+6. Don't change anything inside master.yml
+   -> Run the ansible-playbook -i hosts master.yml
+7. Don't change anything inside worker.yml
+   -> Run the ansible-playbook -i hosts worker.yml
+8. Finally, Verify the cluster ssh ubuntu@Kubernetes_master_ip
+9. Get the status of the cluster -> kubectl get nodes
