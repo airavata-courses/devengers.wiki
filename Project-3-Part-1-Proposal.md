@@ -29,6 +29,8 @@ Problem 4: If we want to add a new feature or update an existing feature in the 
 
 
 •	Using external identity and access management server using Authorization provided by Istio.
+
 •	Use Istio’s feature like Kiali, Grafana graphs & prometheus (metric collection and visualization) and Jaegar (Request Tracing & UI).
+
 •	Using destination rules and canary deployment feature of Istio.
 
