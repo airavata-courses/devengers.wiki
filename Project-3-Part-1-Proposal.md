@@ -20,7 +20,9 @@ Problem 4: If we want to add a new feature or update an existing feature in the 
 
 
 •	For problem 1 and problem 2 we can use identity and access management server integrated with Istio tool, thereby forwarding all the authentication requests to the server granting different level of access to the end-users. Hence making the application scalable.
+
 •	Problem 3 can be addressed using consistent hash load balancing using destination rules.
+
 •	Problem 4 can be solved using Canary deployments feature provided by Istio.
 
 # Implementation Plan:
