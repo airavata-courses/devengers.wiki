@@ -63,12 +63,17 @@ Once the ansible is installed using above step, then proceed with Kubernetes Clu
    it in the repo.)
 2. Install Java 8 (Jenkins is built on java) using : 
    sudo add-apt-repository ppa:webupd8team/java 
+
    sudo apt-get update 
+
    sudo apt install openjdk-8-jdk
 3. Install Jenkins on the instance:
    wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+
    sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+
    sudo apt-get update
+
    sudo apt-get install jenkins
 4. Check Status of the Jenkins using : 
    systemctl status Jenkins 
