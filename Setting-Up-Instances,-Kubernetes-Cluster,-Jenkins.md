@@ -68,13 +68,15 @@ Once the ansible is installed using above step, then proceed with Kubernetes Clu
 
    sudo apt install openjdk-8-jdk
 3. Install Jenkins on the instance:
-   wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+   wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
 
-   sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > \
+    /etc/apt/sources.list.d/jenkins.list'
 
-   sudo apt-get update
+sudo apt-get update
 
-   sudo apt-get install jenkins
+sudo apt-get install jenkins
+
 4. Check Status of the Jenkins using : 
    systemctl status Jenkins 
 5. If you face the error "sudo: no tty present and no askpass program specified" then follow the 
