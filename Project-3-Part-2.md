@@ -44,3 +44,6 @@ Note: As per Istio implementation 50:50 ratio does not mean that alternate reque
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
 
+
+
+
