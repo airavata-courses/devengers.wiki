@@ -44,6 +44,40 @@ Note: As per Istio implementation 50:50 ratio does not mean that alternate reque
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
 
+Contributions:
+Asim :
+Git Issues: 79,80,81,82,83,84,85,86,87,88, 89, 90,91,92,93,94, 95, 96 97
 
+Git CommitS:
+Environment Setup
+https://github.com/airavata-courses/devengers/commit/a0711c4a00a615d4d0def9093d73f8f5e4a65e16
+https://github.com/airavata-courses/devengers/commit/dfd176bf4a834d98723a3ed4d32d7fed9ffc80fc
+https://github.com/airavata-courses/devengers/commit/a1f7419f27fa842e196723a3526049b58b2362d1
+https://github.com/airavata-courses/devengers/commit/b16307193fe7e0459d046e12d8be70ad4d588f95
+https://github.com/airavata-courses/devengers/commit/54ba684574408567b24dcc1dfdd46442f86ee414
+https://github.com/airavata-courses/devengers/commit/f2c963a10b40368905b374a16ba58bb6450f34ea
+https://github.com/airavata-courses/devengers/commit/d40bfd5f6a2c95ae0f8e20b324103e07b87b6d8d
+https://github.com/airavata-courses/devengers/commit/ba890cc21ff4811bb8116dad7d75b4e1829a3666
+
+Istio Setup
+https://github.com/airavata-courses/devengers/commit/d53165779b5566da123fa8c4bc5d5bcf9f2c7293
+https://github.com/airavata-courses/devengers/commit/c96e1e18d293f8cd24d3c36e8023f48b01c77675
+https://github.com/airavata-courses/devengers/commit/40f01baf5fb7f42de9d4aea43088bac4f364c6b2
+https://github.com/airavata-courses/devengers/commit/1b78e68b529bd870f86cfbf752f014e57c623d5b
+https://github.com/airavata-courses/devengers/commit/941ad81460dc97e5eb6465e811f28a14f548edf2
+https://github.com/airavata-courses/devengers/commit/87634e0feecd9ec14836d639f8d50eeb7a99a7e5
+
+
+Problem4:
+https://github.com/airavata-courses/devengers/commit/cc693009a173048b254e86f73aa39a2c36a491ef
+https://github.com/airavata-courses/devengers/commit/26db69181dc0af486bd7cb33241e3e90a417d509
+https://github.com/airavata-courses/devengers/commit/7f2b210a023ac52df39677f7c36da773fa8f0aec
+https://github.com/airavata-courses/devengers/commit/41d53d0bae726d7c41c3553110e337fe4ca80072
+https://github.com/airavata-courses/devengers/commit/25b49ee035cbf51bf90d9a768747e2f5b99f9879
+https://github.com/airavata-courses/devengers/commit/523bd76ab7e57fbcc290ad7abf39e56bf8dedadd
+https://github.com/airavata-courses/devengers/commit/691f1c4912754934359f2c979efd635d1fcbe969
+
+Load Balancing Exploration:
+https://github.com/airavata-courses/devengers/commit/79571c5e99a3dec0e4e0f7968c513ebec28e7d77
 
 
