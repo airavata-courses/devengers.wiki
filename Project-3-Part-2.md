@@ -109,7 +109,7 @@ Dark Release:
 Evaluation: For evaluation, you can go to the homepage and refresh the page multiple times to see the change. 
 the URL: http://129.114.104.27:32177/
 If you want to change the settings then just change the percentage of weights in IstioFiles/istio_rules_canary.yaml
-and commit.
+and do a "kubectl apply -f istio_rules_canary.yaml"
 Note: As per Istio implementation 50:50 ratio does not mean that alternate request will be transmitted to different versions. The implementation is not round-robin but random instead. So it is not guaranteed that ever 2nd request will be split but overall at random, the request is split as per the given ratio.
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
