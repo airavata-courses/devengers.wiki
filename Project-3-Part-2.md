@@ -10,6 +10,41 @@ Problem 3: Currently, only one version of the application is deployed in the pro
 
 Problem 4: If we want to add a new feature or update an existing feature in the production, the application needed some boot time in order to update all the services and it somewhere affected the end-users using it.
 
+
+## Problem 1: Authentication and Authorization :
+
+Istio offers two types of authentication 
+1)	Peer Authentication 
+2)	Request Authentication
+
+Peer Authentication :
+We have implemented Peer Authentication using Mutual TLS which is used for Service to Service authentication. This provides handling the Man-in-the-middle attach on the services. 
+Peer Authentication provides below benefits :
+i)	Provides each service with a strong identity representing its role to enable interoperability across clusters and clouds.
+ii)	Secures service-to-service communication.
+iii)	Provides a key management system to automate key and certificate generation, distribution, and rotation.
+
+Istio has inbuild Mutual TLS authentication. You can select STRICT or PERMISSIVE mTLS. 
+Before enabling mTLS between pods, we should inject Sidecar Injection which creates local envoys of each pods i.e proxy pods.
+Authentication Process :
+Istio re-routes the outbound traffic from a client to the client’s local sidecar Envoy.
+The client side Envoy starts a mutual TLS handshake with the server side Envoy. During the handshake, the client side Envoy also does a secure naming check to verify that the service account presented in the server certificate is authorized to run the target service.
+The client side Envoy and the server side Envoy establish a mutual TLS connection, and Istio forwards the traffic from the client side Envoy to the server side Envoy.
+After authorization, the server side Envoy forwards the traffic to the server service through local TCP connections.
+To Enable Strict or Permissive mTLS checkout to Istio authentication and Authorization of IstioPart3 branch and run below command
+
+kubectl apply -f tls-strict.yaml 
+
+To enforce Strict mTLS change mode to STRICT. By default it is PERMISSIVE. 
+
+Request Authentication : 
+We have already implemented JWT authorization in our project 2.
+Request Authentication is used for end-user authentication to verify the credential attached to the request. 
+Istio provides this authentication using custom authentication provider such as Auth0.
+We tried using the istio with Auth0 but we faced issue and Jetstream platform was not compatible with Auth0. 
+
+Check auth-policy.yaml file in same folder mentioned above.
+
 ## Differences from Initial Problem Statement: 
 
 ## Problem 3:
