@@ -125,6 +125,7 @@ Kiali and Grafana Analysis for Better Observability:
 Kiali URL :  http://149.165.171.75:31000/
 
 User : admin
+
 Password : admin
 
 Uses of Kiali : 
