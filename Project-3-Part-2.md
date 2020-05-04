@@ -146,10 +146,23 @@ Note: As per Istio implementation 50:50 ratio does not mean that alternate reque
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
 
+
 Contributions:
-Common : Setup and Configuration 
+Common : 
+Setup of Istio and Configuration of Kiali and Grafana
+
 Git Issues : #79, #80, #81, #82, #83, #84, #89, #96
-Asim :
-Git Issues: 85,86,87,88, 90,91,92,93,94, 95,  97
+
+Kaustubh and Suyash : 
+Authentication and Authorization,
+A/B Testing,
+Istio Load Balancing Implementation and JMeter Testing
+
+#92, #93, #94, #95, #97, #99
+
+Asim : 
+Canary Deployment and Dark Release
+Istio Load Balancing Analysis with Kubernetes
+Git Issues: #85, #86, #87, #88, #90, #91
 
 
