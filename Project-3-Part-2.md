@@ -2,7 +2,7 @@
 
 Demonstrating use of various capabilities of using service mesh(istio) in our Project part 2.
 
-Problem 1: (#### Security) Previously the authentication & authorization of end-user's access to our services(application) was done using boilerplate code i.e handled inside a micro-service and also authorization between service to service or pods to pods were not present earlier. In this, there are chances of having security issues like man-in-the-middle attacks and many more and bugs could be easily incorporated in.
+Problem 1: (Security) Previously the authentication & authorization of end-user's access to our services(application) was done using boilerplate code i.e handled inside a micro-service and also authorization between service to service or pods to pods were not present earlier. In this, there are chances of having security issues like man-in-the-middle attacks and many more and bugs could be easily incorporated in.
 
 Problem 2: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
 
@@ -15,33 +15,6 @@ Difference 1: We added a new problem faced, that was about load balancing, previ
 Difference 2: Previously, whenever the pods were failing, we had to manually check the logs. What if our system was more complex, it would have been a tedious task to check the system’s health and trace out the issue. Hence we thought of implementing a system like Kiali and Grafana which would give us dashboard and maintain the health of our services.
 
 Difference 3: Earlier if we wanted to test a change in the production without affecting the end-users, there was no mechanism for one. With service mesh we can think of mirroring the requests into a second instance that we need to change and make an evaluation for the same.
-
-### Implementation of Istio Features 
-
-Kiali and Grafana Analysis for Better Observability: 
-
-Kiali URL :  http://149.165.171.75:31000/
-
-Uses of Kiali : 
-1)	Graphically we can see our cluster and all the respective services attached. 
-2)	Edit the yaml of services and other deployments directly through Kiali UI.
-3)	Monitor the Logs of deployments and services. 
-4)	Finding the points of failure and health check of all the services are easy through Kiali
-
-Images 1: Graph of All connected Services 
-![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali2.png)
-
-Image 2 : Services Health
-![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali1.png)
-
-Grafana : 
-UI URL : http://149.165.171.75:31002/
-Uses : 
-1)	Dashboard to query, visualize, alert to understand the users metrics. 
-2)	Visualize the traffic flow in metrics. 
-
-Image : Grafana Dashboard 
-![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Grafana.png)
 
 ## Problem 1: Authentication and Authorization :
 
@@ -144,6 +117,32 @@ Note: As per Istio implementation 50:50 ratio does not mean that alternate reque
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
 
+## Implementation of Istio Features (Difference 1)
+
+Kiali and Grafana Analysis for Better Observability: 
+
+Kiali URL :  http://149.165.171.75:31000/
+
+Uses of Kiali : 
+1)	Graphically we can see our cluster and all the respective services attached. 
+2)	Edit the yaml of services and other deployments directly through Kiali UI.
+3)	Monitor the Logs of deployments and services. 
+4)	Finding the points of failure and health check of all the services are easy through Kiali
+
+Images 1: Graph of All connected Services 
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali2.png)
+
+Image 2 : Services Health
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali1.png)
+
+Grafana : 
+UI URL : http://149.165.171.75:31002/
+Uses : 
+1)	Dashboard to query, visualize, alert to understand the users metrics. 
+2)	Visualize the traffic flow in metrics. 
+
+Image : Grafana Dashboard 
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Grafana.png)
 
 Contributions:
 Common : 
