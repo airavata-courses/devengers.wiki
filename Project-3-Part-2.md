@@ -50,8 +50,8 @@ We tried using the istio with Auth0 but we faced issue and Jetstream platform wa
 
 Check auth-policy.yaml file in same folder mentioned above.
 
-## Problem 2:
-A/B Testing
+## Problem 2 : A/B Testing
+
 The another problem, we identified was, if we have two versions of the application and we are not sure which will increase user interaction, so we tried deploying both versions at the same time and collect metrics based on the end-user metrics.
 In order to run this, Checkout the folder named -> A/B Testing
 
@@ -84,7 +84,8 @@ Here you can see that the REACT rendered main.chunk.js. But if we had have used 
 #### Conclusion: Depending on the header passed, that is unique to each user and with the help of consistent hashing we have maintained separate session affinity and from now on we can easily monitor end-users activity and do the analysis for both the versions.
 
 
-## Problem 3 :
+## Problem 3 : Canary Deployment
+
 There was no efficient rollout policy for the application. Any small change in the application required a full pipeline to be run and a complete replacement of existing service with the new service. The problem with this approach was that it was risky. If some error occurs in the production environment then it could lead to catastrophe. Hence we needed a mechanism where we can gradually rollout our application to a small percentage of users initially and then depending on the response and monitoring the requests we can increase our target audience for the new service.
 
 Enhancement in the problem statement: 
