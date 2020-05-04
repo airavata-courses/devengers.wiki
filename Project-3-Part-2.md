@@ -10,7 +10,11 @@ Problem 3: If we want to add a new feature or update an existing feature in the 
 
 ## Differences from Initial Problem Statement: 
 
-Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management.
+Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management. It was mainly because of inadequate load balancing mechanism.
+
+Difference 2: Previously, whenever the pods were failing, we had to manually check the logs. What if our system was more complex, it would have been a tedious task to check the system’s health and trace out the issue. Hence we thought of implementing a system like Kiali and Grafana which would give us dashboard and maintain the health of our services.
+
+Difference 3: Earlier if we wanted to test a change in the production without affecting the end-users, there was no mechanism for one. With service mesh we can think of mirroring the requests into a second instance that we need to change and make an evaluation for the same.
 
 ### Implementation of Istio Features 
 
