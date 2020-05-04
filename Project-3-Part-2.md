@@ -6,15 +6,15 @@ Problem 1: (Security) Previously the authentication & authorization of end-user'
 
 Problem 2: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
 
-Problem 3: implementing an efficient rollout policy for the application. If we want to add a new feature or update an existing feature in the production, the application right now needs a complete replacement of the services. This needs some boot time in order to update all the services and it may cause problems if the new version fails in production.
+Problem 3: Implementing an efficient rollout policy for the application. If we want to add a new feature or update an existing feature in the production, the application right now needs a complete replacement of the services. This needs some boot time in order to update all the services and it may cause problems if the new version fails in production.
 
-## Differences from Initial Problem Statement: 
+## Enhancements from Initial Problem Statement: 
 
-Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management. It was mainly because of inadequate load balancing mechanism.
+Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management. It was mainly because of an inadequate load balancing mechanism.
 
-Difference 2: Previously, whenever the pods were failing, we had to manually check the logs. What if our system was more complex, it would have been a tedious task to check the system’s health and trace out the issue. Hence we thought of implementing a system like Kiali and Grafana which would give us dashboard and maintain the health of our services.
+Difference 2: Previously, whenever the pods were failing, we had to manually check the logs. What if our system was more complex, it would have been a tedious task to check the system’s health and trace out the issue. Hence we thought of deploying a system like Kiali and Grafana which would give us a dashboard and maintain the health of our services.
 
-Difference 3: Earlier if we wanted to test a change in the production without affecting the end-users, there was no mechanism for one. With service mesh we can think of mirroring the requests into a second instance that we need to change and make an evaluation for the same.
+Difference 3: Earlier if we wanted to test a change in the production without affecting the end-users, there was no mechanism for one. With service mesh, we can think of mirroring the requests into a second instance that we need to change and make an evaluation for the same.
 
 ## Problem 1: Authentication and Authorization :
 
@@ -110,10 +110,12 @@ Dark Release:
 - We decided to use our backend service "DataAnalysis" to implement dark release. But after failing several attempts we found that Istio does not support "header-propagation". This meant that we have to make changes in our code so that we can save and forward headers through different microservices.
 - We are currently implementing this feature.
 
-Evaluation: For evaluation, you can go to the homepage and refresh the page multiple times to see the change. 
+Evaluation: 
+For evaluation, you can go to the homepage and refresh the page multiple times to see the change. 
 the URL: http://129.114.104.27:32177/
-If you want to change the settings then just change the percentage of weights in IstioFiles/istio_rules_canary.yaml
-and do a "kubectl apply -f istio_rules_canary.yaml"
+If you want to change the settings then just change the percentage of weights in istio_rules_canary.yaml
+and do a "kubectl apply -f istio_rules_canary.yaml". You can directly ssh to 129.114.104.27 go to /home/ubuntu where you can find the file istio_rules_canary.yaml. The public key is available in the root folder of the branch servicemesh_asim.
+
 Note: As per Istio implementation 50:50 ratio does not mean that alternate request will be transmitted to different versions. The implementation is not round-robin but random instead. So it is not guaranteed that ever 2nd request will be split but overall at random, the request is split as per the given ratio.
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
@@ -123,10 +125,6 @@ Conclusion: Istio is reliable and more flexible in the implementation of applica
 Kiali and Grafana Analysis for Better Observability: 
 
 Kiali URL :  http://149.165.171.75:31000/
-
-User : admin
-
-Password : admin
 
 Uses of Kiali : 
 1)	Graphically we can see our cluster and all the respective services attached. 
@@ -168,15 +166,5 @@ Istio Load Balancing Analysis with Kubernetes
 Git Issues: #85, #86, #87, #88, #90, #91
 
 
-Test the above using below URL :
-
-UI :
-http://149.165.171.75:32177
-
-A/B testing and Load Balancing 
-For SSH Checkout IstioPart3 branch. Use key in the repo itself.
-ssh ubbuntu@149.165.171.75 -i id_rsa
-
-Canary Deployment 
-For SSH Checkout servicemesh_asim branch, Use key in the repo itself.
-ssh -i id_rsa ubuntu@129.114.104.27
+Test the above using below URL 
+A/B testing : http://149.165.171.75:32177
