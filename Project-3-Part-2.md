@@ -10,7 +10,7 @@ Problem 3: If we want to add a new feature or update an existing feature in the 
 
 ## Differences from Initial Problem Statement: 
 
-Difference 1: We added a new problem faced, that was about load balancing 
+Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management.
 
 
 ## Problem 1: Authentication and Authorization :
