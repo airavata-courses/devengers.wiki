@@ -1,5 +1,34 @@
                                         ## Final Problem Statement
 
+Demonstrating use of various capabilities of using service mesh(istio) in our Project part 2.
+Problem 1: Currently the authorization of end-user access to our service is done using boilerplate code i.e handled inside a micro-service. But there are chances of having security issues like man-in-the-middle attacks and many more and bugs could be easily incorporated in.
+Problem 2: If we want to add a new role or permission(authorization) in the code-base, in order to reflect it to the production, we have to update all the services and deploy them once again.
+Problem 3: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
+
+## Problem 3:
+A/B Testing
+The another problem, we identified was, if we have two versions of the application and we are not sure which will increase user interaction, so we tried deploying both versions at the same time and collect metrics based on the end-user metrics.
+In order to run this, Checkout the folder named -> A/B Testing
+kubectl apply -f ab-testing-deployment.yaml
+kubectl apply -f abdestinationrule.yaml
+We created, two deployments of the UI service, version 1 and version 2. The only difference between two versions was UI background color change on the Sign-in Page
+Like: Version 1:
+ 
+![](https://drive.google.com/file/d/14lBuGVKqdxpPzAOPYVcSENDtnk7yjGCG/view?usp=sharing)
+
+Version 2:
+
+![](https://drive.google.com/open?id=1ETMBiqvW54AajclSn1Kbgh6o42FcCWMG) 
+
+We have achieved the result using Consistent Hash LoadBalancing. We hit the url maintaining two different IP’s and tested for the same (on two different computers by hitting the URL multiple times for each user independently). 
+The first step was to generate a consistent hashing according to the contents of the version.
+
+To Test A/B testing we tested by passing many header specific to user and tried the curl command:
+ ![](https://drive.google.com/open?id=1WdTdqU23utc4NcUpJ0guRQ9_fTmBJ3aZ)
+ https://drive.google.com/open?id=1J0yqQrf_jGjm5goui2P0JFnWs34oXY10
+Here you can see that the REACT rendered main.chunk.js. But if we had have used HTML, CSS for designing front end, depending on the CSS changed for background color we would have got the respective css file changes. But in case of react, react only renders a single JS page. But if you see using UI, you can see that the session is maintained.
+
+# Conclusion: Depending on the header passed, that is unique to each user and with the help of consistent hashing we have maintained separate session affinity and from now on we can easily monitor end-users activity and do the analysis for both the versions.
 
 
 ## Problem 4 :
