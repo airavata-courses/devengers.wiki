@@ -177,10 +177,11 @@ Image : Grafana Dashboard
 ![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Grafana.png)
 
 Contributions:
-Common : 
+
+Common (Asim, Kaustubh, Suyash): 
 Setup of Istio and Configuration of Kiali and Grafana
 
-Git Issues : #79, #80, #81, #82, #83, #84, #89, #96
+Git Issues : [#79](https://github.com/airavata-courses/devengers/issues/79), #80, #81, #82, #83, #84, #89, #96
 
 Kaustubh and Suyash : 
 Authentication and Authorization,
