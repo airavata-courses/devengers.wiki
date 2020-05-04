@@ -191,8 +191,7 @@ Istio Load Balancing Implementation and JMeter Testing
 [92](https://github.com/airavata-courses/devengers/issues/92), [93](https://github.com/airavata-courses/devengers/issues/93), [94](https://github.com/airavata-courses/devengers/issues/94), [95](https://github.com/airavata-courses/devengers/issues/95), [97](https://github.com/airavata-courses/devengers/issues/97), [99](https://github.com/airavata-courses/devengers/issues/99)
 
 Asim : 
-Canary Deployment and Dark Release
-Istio Load Balancing Analysis with Kubernetes
+Canary Deployment , Dark Release, Istio Load Balancing Analysis with Kubernetes.
 Git Issues: [85](https://github.com/airavata-courses/devengers/issues/85), [86](https://github.com/airavata-courses/devengers/issues/86), [87](https://github.com/airavata-courses/devengers/issues/87), [88](https://github.com/airavata-courses/devengers/issues/88), [90](https://github.com/airavata-courses/devengers/issues/90), 
 
 
