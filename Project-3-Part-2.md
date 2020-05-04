@@ -124,6 +124,9 @@ Kiali and Grafana Analysis for Better Observability:
 
 Kiali URL :  http://149.165.171.75:31000/
 
+User : admin
+Password : admin
+
 Uses of Kiali : 
 1)	Graphically we can see our cluster and all the respective services attached. 
 2)	Edit the yaml of services and other deployments directly through Kiali UI.
