@@ -164,3 +164,5 @@ Istio Load Balancing Analysis with Kubernetes
 Git Issues: #85, #86, #87, #88, #90, #91
 
 
+Test the above using below URL 
+A/B testing : http://149.165.171.75:32177
