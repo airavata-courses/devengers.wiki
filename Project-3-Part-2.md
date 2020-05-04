@@ -24,11 +24,20 @@ Uses of Kiali :
 3)	Monitor the Logs of deployments and services. 
 4)	Finding the points of failure and health check of all the services are easy through Kiali
 
+Images 1: Graph of All connected Services 
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali2.png)
+
+Image 2 : Services Health
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Kiali1.png)
+
 Grafana : 
 UI URL : http://149.165.171.75:31002/
 Uses : 
 1)	Dashboard to query, visualize, alert to understand the users metrics. 
-2)	Visualize the traffic flow in metrices. 
+2)	Visualize the traffic flow in metrics. 
+
+Image : Grafana Dashboard 
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Grafana.png)
 
 ## Problem 1: Authentication and Authorization :
 
