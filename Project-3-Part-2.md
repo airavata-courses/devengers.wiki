@@ -120,7 +120,36 @@ Note: As per Istio implementation 50:50 ratio does not mean that alternate reque
 
 Conclusion: Istio is reliable and more flexible in the implementation of application rollouts and provides many additional features than the standard Kubernetes. 
 
-## Implementation of Istio Features (Difference 1)
+## Implementation of Load Balancing (Enhancement 1)
+
+With the help of Istio configuration, the Istio can automatically detect the services and endpoints in that cluster. The Envoy proxies can direct traffic to relevant services based on Load balancing algorithms like round-robin or using consistent hashing. We have implemented Round-Robin model for the same.
+In order to test Load Balancing Implementation:
+
+You can go to IstioLoad-Balancing folder on IstioPart3 Branch.
+
+Apply below commands
+
+kubectl apply -f http-gateway.yaml
+
+kubectl apply -f virtualservice-external.yaml
+
+kubectl apply -f loadBalancing-DestinationRule.yaml
+
+Results Evaluated:
+
+We tested throughput on Jmeter for 1000 requests to our Part 2 implementation and we got the below result:
+
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/IstioLBJmeterScreenShots/ThroughPutPart2%20-1000.png)
+
+Similarly, we tested throughput on JMeter for 1000 requests after Load Balancing Implementation to our Part 2:
+
+![](https://github.com/airavata-courses/devengers/blob/IstioPart3/IstioLBJmeterScreenShots/ThroughPutPart3%20-1000.PNG)
+
+Please find other results here:
+
+https://github.com/airavata-courses/devengers/tree/IstioPart3/IstioLBJmeterScreenShots
+
+## Implementation of Istio Features (Enhancement 2)
 
 Kiali and Grafana Analysis for Better Observability: 
 
