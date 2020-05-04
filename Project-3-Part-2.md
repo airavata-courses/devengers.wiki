@@ -6,7 +6,7 @@ Problem 1: (Security) Previously the authentication & authorization of end-user'
 
 Problem 2: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
 
-Problem 3: If we want to add a new feature or update an existing feature in the production, the application needed some boot time in order to update all the services and it somewhere affected the end-users using it.
+Problem 3: implementing an efficient rollout policy for the application. If we want to add a new feature or update an existing feature in the production, the application right now needs a complete replacement of the services. This needs some boot time in order to update all the services and it may cause problems if the new version fails in production.
 
 ## Differences from Initial Problem Statement: 
 
