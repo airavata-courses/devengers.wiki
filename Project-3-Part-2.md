@@ -164,5 +164,15 @@ Istio Load Balancing Analysis with Kubernetes
 Git Issues: #85, #86, #87, #88, #90, #91
 
 
-Test the above using below URL 
-A/B testing : http://149.165.171.75:32177
+Test the above using below URL :
+
+UI :
+http://149.165.171.75:32177
+
+A/B testing and Load Balancing 
+For SSH Checkout IstioPart3 branch. Use key in the repo itself.
+ssh ubbuntu@149.165.171.75 -i id_rsa
+
+Canary Deployment 
+For SSH Checkout servicemesh_asim branch, Use key in the repo itself.
+ssh -i id_rsa ubuntu@129.114.104.27
