@@ -8,6 +8,10 @@ Problem 2: If we want to add a new role or permission(authorization) in the code
 
 Problem 3: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
 
+Problem 4: If we want to add a new feature or update an existing feature in the production, the application needed some boot time in order to update all the services and it somewhere affected the end-users using it.
+
+## Differences from Initial Problem Statement: 
+
 ## Problem 3:
 A/B Testing
 The another problem, we identified was, if we have two versions of the application and we are not sure which will increase user interaction, so we tried deploying both versions at the same time and collect metrics based on the end-user metrics.
