@@ -181,7 +181,7 @@ Contributions:
 Common (Asim, Kaustubh, Suyash): 
 Setup of Istio and Configuration of Kiali and Grafana
 
-Git Issues : [#79](https://github.com/airavata-courses/devengers/issues/79), #80, #81, #82, #83, #84, #89, #96
+Git Issues : [#79](https://github.com/airavata-courses/devengers/issues/79), [80](https://github.com/airavata-courses/devengers/issues/80), [81](https://github.com/airavata-courses/devengers/issues/81), [82](https://github.com/airavata-courses/devengers/issues/82), [83](https://github.com/airavata-courses/devengers/issues/83), [84](https://github.com/airavata-courses/devengers/issues/84), [89]([88](https://github.com/airavata-courses/devengers/issues/88)),[91](https://github.com/airavata-courses/devengers/issues/91), #96
 
 Kaustubh and Suyash : 
 Authentication and Authorization,
@@ -193,7 +193,7 @@ Istio Load Balancing Implementation and JMeter Testing
 Asim : 
 Canary Deployment and Dark Release
 Istio Load Balancing Analysis with Kubernetes
-Git Issues: #85, #86, #87, #88, #90, #91
+Git Issues: [85](https://github.com/airavata-courses/devengers/issues/85), [86](https://github.com/airavata-courses/devengers/issues/86), [87](https://github.com/airavata-courses/devengers/issues/87), [88](https://github.com/airavata-courses/devengers/issues/88), [90](https://github.com/airavata-courses/devengers/issues/90), 
 
 
 Test the above using below URL 
