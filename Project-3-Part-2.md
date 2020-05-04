@@ -16,6 +16,8 @@ Difference 2: Previously, whenever the pods were failing, we had to manually che
 
 Difference 3: Earlier if we wanted to test a change in the production without affecting the end-users, there was no mechanism for one. With service mesh, we can think of mirroring the requests into a second instance that we need to change and make an evaluation for the same.
 
+## Methodology, Implementation, Evaluation, Conclusion & Outcomes
+
 ## Problem 1: Authentication and Authorization :
 
 Istio offers two types of authentication 
@@ -70,8 +72,6 @@ Version 2:
 ![](https://github.com/airavata-courses/devengers/blob/IstioPart3/Screenshots/Version2.png)
 
 We have achieved the result using Consistent Hash LoadBalancing. We hit the url maintaining two different IP’s and tested for the same (on two different computers by hitting the URL multiple times for each user independently). 
-
-The first step was to generate a consistent hashing according to the contents of the version.
 
 To Test A/B testing we tested by passing many header specific to user and tried the curl command:
 
