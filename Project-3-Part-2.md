@@ -2,13 +2,15 @@
 
 Demonstrating use of various capabilities of using service mesh(istio) in our Project part 2.
 
-Problem 1: Currently the authorization of end-user access to our service is done using boilerplate code i.e handled inside a micro-service. But there are chances of having security issues like man-in-the-middle attacks and many more and bugs could be easily incorporated in.
+Problem 1: (#### Security) Previously the authentication & authorization of end-user's access to our services(application) was done using boilerplate code i.e handled inside a micro-service and also authorization between service to service or pods to pods were not present earlier. In this, there are chances of having security issues like man-in-the-middle attacks and many more and bugs could be easily incorporated in.
 
-Problem 2: If we want to add a new role or permission(authorization) in the code-base, in order to reflect it to the production, we have to update all the services and deploy them once again.
+Problem 2: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
 
-Problem 3: Currently, only one version of the application is deployed in the production, suppose, we want to test the application on two different versions and record the user-interaction or response(metrics) at the same time, that part is not yet implemented.
+Problem 3: If we want to add a new feature or update an existing feature in the production, the application needed some boot time in order to update all the services and it somewhere affected the end-users using it.
 
-Problem 4: Implementing an efficient rollout policy if we want to add a new feature or update an existing feature in the production, completely changing the application needed some boot time in order to update all the services and it somewhere affected the end-users using it.
+## Differences from Initial Problem Statement: 
+
+Difference 1: We added a new problem faced, that was about load balancing 
 
 
 ## Problem 1: Authentication and Authorization :
