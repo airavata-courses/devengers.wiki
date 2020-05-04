@@ -12,6 +12,23 @@ Problem 3: If we want to add a new feature or update an existing feature in the 
 
 Difference 1: We added a new problem faced, that was about load balancing, previously when we did a load testing using JMeter, our system failed for more than 1000,10000 users, this was mainly because of improper traffic management.
 
+### Implementation of Istio Features 
+
+Kiali and Grafana Analysis for Better Observability: 
+
+Kiali URL :  http://149.165.171.75:31000/
+
+Uses of Kiali : 
+1)	Graphically we can see our cluster and all the respective services attached. 
+2)	Edit the yaml of services and other deployments directly through Kiali UI.
+3)	Monitor the Logs of deployments and services. 
+4)	Finding the points of failure and health check of all the services are easy through Kiali
+
+Grafana : 
+UI URL : http://149.165.171.75:31002/
+Uses : 
+1)	Dashboard to query, visualize, alert to understand the users metrics. 
+2)	Visualize the traffic flow in metrices. 
 
 ## Problem 1: Authentication and Authorization :
 
